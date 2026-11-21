@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praktikum JavaScript</title>
+</head>
+<body>
+    <h2>Praktikum Basic JavaScript</h2>
+    <p>Praktikum Mandiri Pengolah Nilai Mahasiswa</p>
+
+ <script>
+    const nama = "Dinda";
+    let umur = 20;
+    let nilai = 85;
+    let aktif = true;
+
+    console.log("Nama:", nama);
+    console.log("Umur:", umur);
+    console.log("Nilai:", nilai);
+    console.log("Status aktif:", aktif);
+    console.log("Tipe nilai:", typeof nilai);
+
+    const tugas = 95;
+    const uts = 90;
+    const uas = 96;
+    const akhir = tugas * 0.30 + uts * 0.30 + uas * 0.40;
+    
+    let status;
+    if (akhir >= 60) {
+        status = "LULUS";
+    } else {
+        status = "TIDAK LULUS";
+    }
+
+      console.log("Nilai Tugas:", tugas);
+      console.log("Nilai UTS:", uts);
+      console.log("Nilai UAS:", uas);
+      console.log("Nilai akhir:", akhir);
+      console.log("Status Kelulusan:", status);
+
+    const nilai1 = 78;
+    let kategori;
+    if (nilai >= 85) {
+        kategori = "A";
+    } else if (nilai >= 80) {
+        kategori = "B";
+    } else if (nilai >= 75) {
+        kategori = "C";
+    } else if (nilai >= 60) {
+        kategori = "D";
+    } else {
+        kategori = "E";
+    }
+
+    console.log("Nilai:", nilai);
+    console.log("Kategori:", kategori);
+
+ </script>   
+</body>
+</html>
