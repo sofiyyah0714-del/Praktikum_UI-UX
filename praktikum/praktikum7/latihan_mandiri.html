@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Penilaian Mahasiswa</title>
+</head>
+<body>
+    <h2>Form Penilaian Mahasiswa</h2>
+
+    <label for="nama">Nama Mahasiswa</label>
+    <input type="text" id="nama" placeholder="Masukkan nama mahasiswa">
+
+    <br><br>
+
+    <label for="nilai">Nilai (0–100)</label>
+    <input type="number" id="nilai" placeholder="Masukkan nilai 0–100">
+
+    <br><br>
+
+    <button id="proses">Proses Nilai</button>
+
+    <h3>Hasil Penilaian:</h3>
+    <div id="hasil"></div>
+
+    <script>
+        function cekkelulusan(nilai) {
+            if (nilai >= 60) {
+                return "Lulus";
+            } else {
+                return "Tidak Lulus";
+            }
+        }
+
+        const tombol = document.getElementById("proses");
+
+        tombol.addEventListener("click", function () {
+            const inputNama = document.getElementById("nama");
+            const inputNilai = document.getElementById("nilai");
+            const hasil = document.getElementById("hasil");
+
+            const nama = inputNama.value.trim();
+            const nilai = inputNilai.value.trim();
+            const itemBaru = document.createElement("p");
+
+            // Jika nama kosong
+            if (nama === "") {
+                if (nilai !== "") {
+                    itemBaru.textContent = "Nama wajib diisi — " + nilai;
+                } else {
+                    itemBaru.textContent = "Nama wajib diisi";
+                }
+                hasil.appendChild(itemBaru);
+                return;
+            }
+
+            // Jika nilai tidak ditulis
+            if (nilai === "") {
+                itemBaru.textContent = nama + " — Nilai wajib diisi";
+                hasil.appendChild(itemBaru);
+                return;
+            }
+
+            const angkaNilai = Number(nilai);
+
+            // Jika nilai di luar 0–100
+            if (Number.isNaN(angkaNilai) || angkaNilai < 0 || angkaNilai > 100) {
+                itemBaru.textContent = nama + " - Nilai harus 0–100";
+                hasil.appendChild(itemBaru);
+                return;
+            }
+
+            const status = cekkelulusan(angkaNilai);
+            itemBaru.textContent = nama + " — " + angkaNilai + " — " + status;
+            hasil.appendChild(itemBaru);
+
+            inputNama.value = "";
+            inputNilai.value = "";
+            inputNama.focus();
+        });
+    </script>
+</body>
+</html>
